@@ -1,0 +1,168 @@
+Test technique
+TIMS Systèmes
+Ce document a été rédigé par :
+
+       Jonathan Montmain (j.montmain@tims.fr),
+       Florian Reimat (f.reimat@tims.fr).
+       Fabio Guigou (f.guigou@tims.fr)
+
+
+Instructions
+       Les termes « DOIT », « NE DOIT PAS », « OBLIGATOIRE », « DOIT », « NE DOIT PAS », « DEVRAIT »,
+       « SHOULD NOT », « RECOMMENDED », « MAY » et « OPTIONAL » utilisés dans ce document doivent être interprétés comme
+       décrit dans la RFC 2119.
+       La réussite de n’importe quelle partie de ce test est FACULTATIVE pour passer à la partie suivante.
+       En cas d’échec dans la réalisation d’une partie, vous DEVRIEZ nous expliquer les différentes méthodes / idées auxquelles vous avez pensé.
+
+
+Partie 1. Algorithme
+       Chaque réponse de cette partie PEUT être soumise dans le langage de programmation de votre choix, y compris en pseudo-code.
+       Chaque réponse NE DOIT PAS inclure de code généré par une IA.
+       Cette partie fera également l’objet d’un test en conditions réelles, alors n’essayez pas de nous mentir (à moins que vous ne souhaitiez vivre un moment très gênant).
+       Votre programme/fonction DEVRAIT fonctionner avec les exemples fournis.
+
+1.1 FizzBuzz
+       Il est parfois bon de revenir aux fondamentaux, de se rappeler par où nous avons tous commencé et de vérifier si nous nous souvenons encore
+       des mathématiques de l’école primaire.
+
+Problématique
+
+Écrivez un programme qui :
+
+       À partir d’un nombre donné, compte un par un en affichant chaque nombre
+       Mais tous les 3 nombres, affiche « Fizz » à la place
+       Et tous les 5 nombres, affiche « Buzz » à la place
+       Si les cas 3 et 5 se produisent tous les deux, affiche « FizzBuzz »
+
+Exemple
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+16
+
+
+1.2. Vérificateur de palindromes
+       Le saviez-vous ? « ()() » n’est pas un palindrome, mais « ())( » en est un… oui, c’est déroutant quand on y pense.
+
+Problématique
+
+Dans cet exercice, vous devez écrire un programme ou une fonction simple qui renvoie « true » si la chaîne donnée est un palindrome, et « false » dans le cas contraire.
+
+       Un palindrome est un mot, un nombre, une phrase ou toute autre séquence de symboles qui se lit de la même manière à l’envers qu’à l’endroit
+
+Exemple
+« kayak » → vrai
+	« abba » → vrai
+« A man, a plan, a canal: Panama » → vrai
+« tims » → faux
+« abab » → faux
+
+
+1.3. Tri rapide
+      Parfois, on se demande : « Est-ce que ça a un rapport avec le poste ? Est-ce que j’utiliserai un jour, un seul jour, tout ça ? » Et la réponse est… probablement pas, alors
+      pourquoi répondons-nous à cette question ? Eh bien, c’est principalement pour nous assurer que vous n’êtes pas « 3 enfants en imperméable ». Êtes-vous « 3 enfants en
+
+
+
+      imperméable »               ?
+
+Problème
+
+Trier une liste en utilisant l’approche « diviser pour régner » connue sous le nom de QuickSort.
+Définition (conformément à votre test) :
+
+   1. Si la liste contient 0 ou 1 élément → elle est déjà triée.
+   2. Sinon :
+             Choisir un pivot (par exemple, le premier élément).
+             Divisez la liste en :
+                    Gauche : éléments ≤ pivot
+                    Droite : éléments > pivot
+             Triez les deux parties de manière récursive.
+             Regroupez : trié(gauche) + pivot + trié(droite)
+
+Enfin, que pensez-vous de cet algorithme ? Présente-t-il des inconvénients ou des cas limites ? Est-il pertinent de l’implémenter en ev
+
+
+Partie 2. Projet libre
+      Vous DEVEZ envoyer le projet finalisé à j.montmain@tims.fr + f.reimat@tims.fr
+      Le projet DEVRAIT utiliser un framework Web moderne tel que React, Vue, Angular, Svelte, etc.
+      Le projet NE DEVRAIT PAS inclure de « back-end »​
+      Vous DEVRIEZ utiliser vos propres idées pour améliorer le projet
+      Vous DEVRIEZ nous expliquer chaque outil (IDE, IA, canard en caoutchouc, vrai canard, etc.) utilisé lors de la création de ce projet, si vous estimez que c’est
+      pertinent.
+      Vous DEVRIEZ nous expliquer tout ce que vous avez appris au cours de la création de ce projet (nouveaux termes, architecture, concepts, etc.)
+      Tout ce que vous direz pourra être et sera utilisé pour comprendre votre façon de travailler et de penser
+
+Problématique
+      Comme l’a dit un jour William Wallace dans Braveheart :
+      « Ils peuvent nous prendre la vie, mais ils ne nous prendront jamais nos frameworks ! »​
+      Bon… peut-être dans ma propre version du film
+
+On vous demande de créer quelque chose dont vous êtes personnellement fier, qu’il s’agisse d’une architecture épurée, d’une excellente expérience utilisateur, d’une logique ingénieuse ou même
+de votre souci du détail. Ce projet n’est pas chronométré : vous pouvez y consacrer plusieurs jours ou une heure (voire une minute si vous êtes aussi rapide). (Nous fixons
+généralement une « limite » d’une semaine, mais celle-ci peut être prolongée si vous en avez vraiment besoin ; veuillez toutefois nous envoyer ce que vous avez déjà réalisé à la fin de la
+, cela nous permettra de savoir que vous n’avez pas simplement abandonné), nous souhaitons simplement en savoir plus sur vous à travers votre travail. Vous êtes
+
+
+
+libre, amusez-vous bien
+
+Choisissez l’un de ces projets :
+
+1. Application de liste de tâches
+
+      Une tâche DOIT comporter au moins ces 3 états :
+           À faire
+           En cours
+           Terminée
+      L'utilisateur DOIT pouvoir :
+           Créer une nouvelle tâche
+           Supprimer une tâche
+           Modifier une tâche
+      La liste de tâches DEVRAIT être conservée après un rafraîchissement de la page ou un redémarrage du navigateur
+
+Fonctionnalités suggérées que vous POUVEZ ajouter :
+
+      Balises
+     Glisser-déposer
+     Filtrage par catégorie ou date d’échéance
+     Thèmes sombre/clair
+     Mise en page adaptative
+
+2. Convertisseur de devises
+
+     Vous DEVEZ pouvoir convertir entre au moins 5 devises
+     Vous DEVEZ utiliser des taux de conversion en temps réel
+
+Fonctionnalités suggérées que vous POUVEZ ajouter :
+
+     Marges d’erreur personnalisées définies par l’utilisateur
+     Formatage des entrées en fonction des paramètres régionaux
+     i18n
+     Historique ou paires de devises favorites
+
+3. Tic-Tac-Toe (Morpion)
+
+     Vous DEVEZ permettre à deux joueurs de jouer à tour de rôle à l’aide de la souris
+     Vous DEVEZ indiquer quel joueur a remporté la partie, le cas échéant, et proposer une revanche
+
+Fonctionnalités suggérées que vous POUVEZ ajouter :
+
+     Grille de taille personnalisable
+     « IA »​
+     Suivi des statistiques
+     Blockchain
+
+Bonne chance

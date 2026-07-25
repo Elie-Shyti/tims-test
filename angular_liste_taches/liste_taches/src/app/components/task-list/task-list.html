@@ -1,0 +1,47 @@
+<!-- task-list.html -->
+
+<!-- Formulaire pour ajouter une nouvelle tâche -->
+<!-- Quand une tâche est créée, on rafraîchit la liste pour l'afficher -->
+<app-task-form (tacheCreee)="rafraichir()"></app-task-form>
+
+<!-- Filtre pour n'afficher que les tâches d'un certain statut -->
+<select [(ngModel)]="filtreActuel" name="filtre">
+  <option value="toutes">Toutes</option>
+  <option *ngFor="let etat of etats" [value]="etat">{{ etat }}</option>
+</select>
+
+<!-- Zone dans laquelle on peut glisser-déposer les tâches pour les réordonner -->
+<div cdkDropList (cdkDropListDropped)="drop($event)">
+
+  <!-- On boucle sur les tâches déjà filtrées -->
+  <!-- ngClass ajoute une classe CSS selon le statut, pour changer la couleur par exemple -->
+  <!-- cdkDrag rend chaque carte déplaçable -->
+  <div *ngFor="let tache of tachesFiltrees" [ngClass]="tache.statut" cdkDrag>
+
+    <!-- Si cette tâche est en cours de modification, on affiche le formulaire d'édition -->
+    <div *ngIf="idEnEdition === tache.id">
+      <input [(ngModel)]="titreEdite" name="titre-edit-{{tache.id}}" placeholder="Titre">
+      <input [(ngModel)]="descriptionEditee" name="description-edit-{{tache.id}}" placeholder="Description">
+      <button (click)="validerEdition(tache.id)">Valider</button>
+      <button (click)="annulerEdition()">Annuler</button>
+    </div>
+
+    <!-- Sinon, affichage normal de la tâche -->
+    <div *ngIf="idEnEdition !== tache.id">
+      <h3>{{ tache.titre }}</h3>
+      <p>{{ tache.description }}</p>
+
+      <!-- Petit menu déroulant pour changer le statut directement depuis la liste -->
+      <select [ngModel]="tache.statut" (ngModelChange)="changerStatut(tache, $event)" name="statut-{{tache.id}}">
+        <option *ngFor="let etat of etats" [value]="etat">{{ etat }}</option>
+      </select>
+
+      <!-- Passe en mode édition -->
+      <button (click)="commencerEdition(tache)">Modifier</button>
+      <!-- Supprime la tâche définitivement -->
+      <button (click)="supprimer(tache.id)">Supprimer</button>
+    </div>
+
+  </div>
+
+</div>

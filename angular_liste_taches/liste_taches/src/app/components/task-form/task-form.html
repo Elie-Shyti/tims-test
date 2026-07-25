@@ -1,0 +1,6 @@
+<!-- task-form.component.html -->
+<form (ngSubmit)="onSubmit()">
+  <input [(ngModel)]="titre" name="titre" placeholder="Titre de la tâche" required>
+  <input [(ngModel)]="description" name="description" placeholder="Description (optionnel)">
+  <button type="submit">Ajouter</button>
+</form>
